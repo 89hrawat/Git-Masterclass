@@ -1246,6 +1246,46 @@ With `-u`, Git stores:
 
 > `bugfix/typo` → `origin/bugfix/typo-corrected`
 
+> **Note:** In this case i will try to do
+ ~~~bash
+  git push
+~~~
+it will through the error like.
+~~~bash
+git push
+fatal: The upstream branch of your current branch does not match
+the name of your current branch.  To push to the upstream branch
+on the remote, use
+
+    git push origin HEAD:bugfix/typo-corrected
+
+To push to the branch of the same name on the remote, use
+
+    git push origin HEAD
+
+To choose either option permanently, see push.default in 'git help config'.
+
+To avoid automatically configuring an upstream branch when its name
+won't match the local branch, see option 'simple' of branch.autoSetupMerge
+in 'git help config'.
+~~~
+becouse Git configuration likely uses:
+~~~bash
+push.default=simple
+~~~
+Simple mode says:
+ "Only allow plain git push if local and remote branch names are SAME."
+Git prevent accidental pushes like:
+~~~bash
+local brach: develop
+remote brach: production
+~~~
+A  simple `git push` could accidentally overwrite important branches.
+If you want git push to always push to configured upstream branch even with different names:
+~~~bash
+git config --global push.default upstream
+git push ## git push work fine
+~~~
 ---
 
 #### Verify Mapping
