@@ -818,7 +818,15 @@ git commit -m "feat: add footer section"
 We intentionally created multiple commits so we can later observe how **history moves from local to remote**.
 
 ---
+### Step 3.a: Add SSH public key to Github for authntication
+Now copy the public key from:
+~~~bash
+cd ~/.sssh
+cat cwvj_github_ed25519.pub
+~~~
+then go to github account ---> go to user profile icon ---> setting  ----> go to SSH and GPG key section ----> New ssh Key ----> past public key and save and verify with account passphase
 
+---
 ### Step 4: Add Remote
 
 Before pushing, Git must know **where to push**.
