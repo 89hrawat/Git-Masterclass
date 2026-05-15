@@ -1989,12 +1989,13 @@ A --- B --- C   (main)
 ---
 ## Garbage collect
 
-**Command**                 **Purpose**
+~~~bash
 git gc	                    Normal cleanup
 git gc --aggressive	        Deep optimization
 git gc --prune=now	        Remove unreachable objects now
 git fsck --unreachable	    Show dangling objects
 git reflog	                Recover old references
+~~~
 ---
 
 
