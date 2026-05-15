@@ -1988,7 +1988,18 @@ A --- B --- C   (main)
 
 ---
 ## Garbage collect
-
+In Git, garbage collection is done using:
+~~~bash
+git gc
+~~~
+**gc** means **garbage collect** 
+* It cleans unnecessary Git objects like:
+* unreachable commits
+* old blobs
+* dangling objects
+* duplicate pack files
+* clean old unreachable data
+* optimize **.git/objects**
 ~~~bash
 git gc	                    Normal cleanup
 git gc --aggressive	        Deep optimization
